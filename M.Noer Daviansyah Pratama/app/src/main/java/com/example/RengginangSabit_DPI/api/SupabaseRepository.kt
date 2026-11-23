@@ -153,4 +153,27 @@ class SupabaseRepository {
             }
         })
     }
+
+    fun createProductionLine(
+        line: SupabaseProductionLineDto,
+        onSuccess: (List<SupabaseProductionLineDto>?) -> Unit,
+        onError: (String) -> Unit
+    ) {
+        api.createProductionLine(line).enqueue(object : Callback<List<SupabaseProductionLineDto>> {
+            override fun onResponse(
+                call: Call<List<SupabaseProductionLineDto>>,
+                response: Response<List<SupabaseProductionLineDto>>
+            ) {
+                if (response.isSuccessful) {
+                    onSuccess(response.body())
+                } else {
+                    onError("Gagal menambah lini produksi di Supabase")
+                }
+            }
+
+            override fun onFailure(call: Call<List<SupabaseProductionLineDto>>, t: Throwable) {
+                onError("Gagal koneksi ke Supabase: ${t.localizedMessage}")
+            }
+        })
+    }
 }

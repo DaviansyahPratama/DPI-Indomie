@@ -4,6 +4,8 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.RengginangSabit_DPI.api.SupabaseProductionLineDto
+import com.example.RengginangSabit_DPI.api.SupabaseRepository
 import com.example.RengginangSabit_DPI.core.BaseFragment
 import com.example.RengginangSabit_DPI.core.DatabaseHelper
 import com.example.RengginangSabit_DPI.databinding.FragmentMonitoringBinding
@@ -13,6 +15,7 @@ class MonitoringFragment : BaseFragment<FragmentMonitoringBinding>(FragmentMonit
 
     private lateinit var dbHelper: DatabaseHelper
     private lateinit var lineAdapter: ProductionLineAdapter
+    private val supabaseRepo = SupabaseRepository()
 
     override fun setupViews() {
         dbHelper = DatabaseHelper(requireContext())
@@ -30,8 +33,9 @@ class MonitoringFragment : BaseFragment<FragmentMonitoringBinding>(FragmentMonit
             adapter = lineAdapter
         }
 
-        // 3. Load Data Lini Produksi dari Database SQLite
+        // 3. Load Data Lini Produksi dari Database SQLite & Sync Supabase
         loadLinesFromDb()
+        syncLinesWithSupabase()
 
         // 4. CREATE: Tombol + Tambah Lini
         binding.btnAddLine.setOnClickListener {
@@ -42,6 +46,15 @@ class MonitoringFragment : BaseFragment<FragmentMonitoringBinding>(FragmentMonit
     private fun loadLinesFromDb() {
         val lines = dbHelper.getAllProductionLines()
         lineAdapter.updateData(lines)
+    }
+
+    private fun syncLinesWithSupabase() {
+        supabaseRepo.fetchProductionLinesFromSupabase(
+            onSuccess = {
+                loadLinesFromDb()
+            },
+            onError = {}
+        )
     }
 
     // CREATE: Dialog Tambah Lini Produksi
@@ -79,7 +92,20 @@ class MonitoringFragment : BaseFragment<FragmentMonitoringBinding>(FragmentMonit
                     return@setPositiveButton
                 }
 
-                dbHelper.insertProductionLine(name, desc, output, temp, hum)
+                // 1. Simpan ke Database SQLite Lokal
+                val dbId = dbHelper.insertProductionLine(name, desc, output, temp, hum)
+
+                // 2. Simpan ke Supabase API
+                val lineDto = SupabaseProductionLineDto(
+                    id = if (dbId > 0) dbId else null,
+                    line_name = name,
+                    status_desc = desc,
+                    output_rate = output,
+                    temperature = temp,
+                    humidity = hum
+                )
+                supabaseRepo.createProductionLine(lineDto, onSuccess = {}, onError = {})
+
                 Toast.makeText(context, "Lini Produksi Berhasil Ditambahkan!", Toast.LENGTH_SHORT).show()
                 loadLinesFromDb()
             }
