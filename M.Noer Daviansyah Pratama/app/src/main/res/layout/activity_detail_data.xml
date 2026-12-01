@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F7F5"
+    android:background="@color/background_page"
     android:orientation="vertical">
 
     <!-- Material Toolbar -->
@@ -11,12 +11,12 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="#FFFFFF"
+        android:background="@color/toolbar_background"
         android:elevation="4dp"
         app:navigationIcon="@drawable/ic_arrow_back"
         app:title="Lini Produksi A"
         app:titleCentered="true"
-        app:titleTextColor="#252525">
+        app:titleTextColor="@color/text_primary">
 
         <!-- Logout Icon di Toolbar -->
         <ImageButton
@@ -28,7 +28,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Keluar"
             android:src="@android:drawable/ic_lock_power_off"
-            app:tint="#D9534F" />
+            app:tint="@color/status_red" />
 
     </com.google.android.material.appbar.MaterialToolbar>
 
@@ -46,7 +46,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#FFFFFF"
+                android:background="@color/card_background"
                 android:padding="12dp">
 
                 <LinearLayout
@@ -60,14 +60,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Output Hari Ini"
-                        android:textColor="#777777"
+                        android:textColor="@color/text_secondary"
                         android:textSize="10sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="312 kg"
-                        android:textColor="#252525"
+                        android:textColor="@color/text_primary"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -82,15 +82,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Efisiensi Mesin"
-                        android:textColor="#777777"
+                        android:textColor="@color/text_secondary"
                         android:textSize="10sp" />
 
-                    <!-- Warna Success (#4CAF50) -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="87%"
-                        android:textColor="#4CAF50"
+                        android:textColor="@color/status_green"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -105,17 +104,85 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Waktu Operasi"
-                        android:textColor="#777777"
+                        android:textColor="@color/text_secondary"
                         android:textSize="10sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="6.5 Jam"
-                        android:textColor="#252525"
+                        android:textColor="@color/text_primary"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
+
+            <!-- Card Inspeksi Quality Control (QC Kamera Capture) -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/card_background"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Inspeksi Quality Control (QC Kamera)"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Ambil foto sampel fisik hasil pengeringan / kematangan rengginang sabit"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+
+                    <!-- Preview Foto Hasil Kamera -->
+                    <ImageView
+                        android:id="@+id/imgQcPhoto"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginTop="12dp"
+                        android:background="#E0E0E0"
+                        android:contentDescription="Foto Preview QC"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_reports"
+                        app:tint="@color/text_secondary" />
+
+                    <TextView
+                        android:id="@+id/tvQcPhotoTimestamp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Belum ada foto inspeksi QC diambil hari ini."
+                        android:textColor="@color/primary_orange"
+                        android:textSize="12sp"
+                        android:textStyle="italic" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTakeQcPhoto"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="12dp"
+                        android:backgroundTint="@color/primary_orange"
+                        android:text="📷 Ambil Foto Inspeksi QC"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        app:cornerRadius="8dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- Judul Chart Output Per Jam -->
             <TextView
@@ -123,7 +190,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Output Per Jam (kg)"
-                android:textColor="#252525"
+                android:textColor="@color/text_primary"
                 android:textStyle="bold" />
 
             <!-- Visualisasi Bar Chart Dummy -->
@@ -131,7 +198,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="120dp"
                 android:layout_marginTop="8dp"
-                android:background="#FFFFFF"
+                android:background="@color/card_background"
                 android:gravity="bottom"
                 android:orientation="horizontal"
                 android:padding="12dp">
@@ -147,14 +214,14 @@
                     <View
                         android:layout_width="16dp"
                         android:layout_height="50dp"
-                        android:background="#E89B2C" />
+                        android:background="@color/primary_orange_secondary" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="08"
-                        android:textColor="#777777"
+                        android:textColor="@color/text_secondary"
                         android:textSize="9sp" />
                 </LinearLayout>
 
@@ -169,14 +236,14 @@
                     <View
                         android:layout_width="16dp"
                         android:layout_height="80dp"
-                        android:background="#C94F32" />
+                        android:background="@color/primary_orange_dark" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="09"
-                        android:textColor="#777777"
+                        android:textColor="@color/text_secondary"
                         android:textSize="9sp" />
                 </LinearLayout>
 
@@ -191,14 +258,14 @@
                     <View
                         android:layout_width="16dp"
                         android:layout_height="65dp"
-                        android:background="#C94F32" />
+                        android:background="@color/primary_orange_dark" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="10"
-                        android:textColor="#777777"
+                        android:textColor="@color/text_secondary"
                         android:textSize="9sp" />
                 </LinearLayout>
 
@@ -213,14 +280,14 @@
                     <View
                         android:layout_width="16dp"
                         android:layout_height="40dp"
-                        android:background="#E89B2C" />
+                        android:background="@color/primary_orange_secondary" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="11"
-                        android:textColor="#777777"
+                        android:textColor="@color/text_secondary"
                         android:textSize="9sp" />
                 </LinearLayout>
 
@@ -232,7 +299,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Log Aktifitas Lini"
-                android:textColor="#252525"
+                android:textColor="@color/text_primary"
                 android:textStyle="bold" />
 
             <!-- Timeline Log Item -->
@@ -240,7 +307,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="#FFFFFF"
+                android:background="@color/card_background"
                 android:orientation="vertical"
                 android:padding="12dp">
 
@@ -248,7 +315,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="12:00 - Istirahat produksi mesin jeda"
-                    android:textColor="#252525"
+                    android:textColor="@color/text_primary"
                     android:textSize="12sp" />
 
                 <TextView
@@ -256,7 +323,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:text="10:30 - Bahan baku beras ketan ditambahkan"
-                    android:textColor="#252525"
+                    android:textColor="@color/text_primary"
                     android:textSize="12sp" />
 
                 <TextView
@@ -264,7 +331,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:text="08:00 - Mesin dinyalakan &amp; pemanasan oven"
-                    android:textColor="#252525"
+                    android:textColor="@color/text_primary"
                     android:textSize="12sp" />
             </LinearLayout>
 
