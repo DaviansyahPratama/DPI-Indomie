@@ -23,5 +23,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Uranus_Dapi"
+rootProject.name = "DPI-Indomie"
 include(":app")

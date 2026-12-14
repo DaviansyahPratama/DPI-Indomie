@@ -177,6 +177,21 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         return exists
     }
 
+    fun updateUserPassword(username: String, newPass: String): Int {
+        val db = writableDatabase
+        val values = ContentValues().apply { put(COLUMN_USER_PASSWORD, newPass) }
+        return db.update(TABLE_USERS, values, "$COLUMN_USER_USERNAME = ? OR $COLUMN_USER_PHONE = ?", arrayOf(username, username))
+    }
+
+    fun updateUserProfile(username: String, name: String, phone: String): Int {
+        val db = writableDatabase
+        val values = ContentValues().apply {
+            put(COLUMN_USER_NAME, name)
+            if (phone.isNotEmpty()) put(COLUMN_USER_PHONE, phone)
+        }
+        return db.update(TABLE_USERS, values, "$COLUMN_USER_USERNAME = ? OR $COLUMN_USER_PHONE = ?", arrayOf(username, username))
+    }
+
     // 2. CRUD TABEL ORDERS
     fun getAllOrders(): List<Order> {
         val list = mutableListOf<Order>()

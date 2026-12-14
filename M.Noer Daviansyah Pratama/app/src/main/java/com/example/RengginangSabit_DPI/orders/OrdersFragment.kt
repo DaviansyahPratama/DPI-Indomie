@@ -1,5 +1,6 @@
 package com.example.RengginangSabit_DPI.orders
 
+import android.content.Intent
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Toast
@@ -44,7 +45,10 @@ class OrdersFragment : BaseFragment<FragmentOrdersBinding>(FragmentOrdersBinding
             filterOrders(text.toString().trim())
         }
 
-        // 5. FAB (Create Order)
+        // 5. Listener hasil Bottom Sheet
+        setupBottomSheetResult()
+
+        // 6. FAB (Create Order)
         binding.fabAddOrder.setOnClickListener {
             showAddOrderDialog()
         }
@@ -146,18 +150,32 @@ class OrdersFragment : BaseFragment<FragmentOrdersBinding>(FragmentOrdersBinding
             .show()
     }
 
-    // Dialog Pilihan Action (Update / Delete)
+    // BOTTOM SHEET: Pilihan Aksi Pesanan (Detail / Edit / Hapus)
     private fun showOptionsDialog(order: Order) {
-        val options = arrayOf("Edit Pesanan", "Hapus Pesanan")
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle("Opsi Pesanan: ${order.id}")
-            .setItems(options) { _, which ->
-                when (which) {
-                    0 -> showEditOrderDialog(order)
-                    1 -> confirmDeleteOrder(order)
+        OrderActionBottomSheet.newInstance(order)
+            .show(childFragmentManager, OrderActionBottomSheet.TAG)
+    }
+
+    private fun setupBottomSheetResult() {
+        childFragmentManager.setFragmentResultListener(OrderActionBottomSheet.REQUEST_KEY, viewLifecycleOwner) { _, bundle ->
+            val dbId = bundle.getLong(OrderActionBottomSheet.RESULT_DB_ID)
+            val order = orderList.find { it.dbId == dbId } ?: return@setFragmentResultListener
+            when (bundle.getString(OrderActionBottomSheet.RESULT_ACTION)) {
+                OrderActionBottomSheet.ACTION_DETAIL -> {
+                    val intent = Intent(requireContext(), OrderDetailActivity::class.java)
+                    intent.putExtra(OrderDetailActivity.EXTRA_ORDER_DB_ID, order.dbId)
+                    startActivity(intent)
                 }
+                OrderActionBottomSheet.ACTION_EDIT -> showEditOrderDialog(order)
+                OrderActionBottomSheet.ACTION_DELETE -> confirmDeleteOrder(order)
             }
-            .show()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Muat ulang data setelah kembali dari Detail Pesanan (status bisa berubah)
+        if (this::dbHelper.isInitialized) loadOrdersFromDb()
     }
 
     // UPDATE: Dialog Edit Pesanan

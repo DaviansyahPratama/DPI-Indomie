@@ -39,6 +39,7 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>(ActivityLoginBinding::i
                 val sharedPref = getSharedPreferences("USER_SESSION", Context.MODE_PRIVATE)
                 val editor = sharedPref.edit()
                 editor.putBoolean("isLogin", true)
+                editor.putString("KEY_USERNAME", inputUser)
                 editor.apply()
 
                 Toast.makeText(this, "Login Berhasil!", Toast.LENGTH_SHORT).show()

@@ -20,6 +20,20 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
             ThemeManager.setDarkMode(requireContext(), isChecked)
         }
 
+        // 2b. Menu halaman pengaturan akun
+        binding.tvEditProfile.setOnClickListener {
+            startActivity(Intent(requireContext(), EditProfileActivity::class.java))
+        }
+        binding.tvChangePassword.setOnClickListener {
+            startActivity(Intent(requireContext(), ChangePasswordActivity::class.java))
+        }
+        binding.tvHelp.setOnClickListener {
+            startActivity(Intent(requireContext(), HelpActivity::class.java))
+        }
+        binding.tvAbout.setOnClickListener {
+            startActivity(Intent(requireContext(), AboutActivity::class.java))
+        }
+
         // 3. Event Klik Buka Website Vercel Rengginang Sabit
         binding.tvWebsite.setOnClickListener {
             openWebPage("https://rengginangsabit.vercel.app")
@@ -38,6 +52,14 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
             startActivity(intent)
             requireActivity().finish()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Tampilkan data profil terbaru dari sesi (setelah Edit Profil)
+        val session = requireActivity().getSharedPreferences("USER_SESSION", Context.MODE_PRIVATE)
+        session.getString("KEY_NAME", null)?.let { binding.tvProfileName.text = it }
+        session.getString("KEY_ROLE", null)?.let { binding.tvProfileRole.text = it }
     }
 
     // Fungsi Helper untuk membuka Website di WebViewActivity

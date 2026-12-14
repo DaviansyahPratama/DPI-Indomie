@@ -1,5 +1,6 @@
 package com.example.RengginangSabit_DPI.monitoring
 
+import android.content.Intent
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Toast
@@ -37,7 +38,13 @@ class MonitoringFragment : BaseFragment<FragmentMonitoringBinding>(FragmentMonit
         loadLinesFromDb()
         syncLinesWithSupabase()
 
-        // 4. CREATE: Tombol + Tambah Lini
+        // 4. Tombol Akses Kamera QC Cepat
+        binding.btnQuickCamera.setOnClickListener {
+            val intent = Intent(requireContext(), DetailDataActivity::class.java)
+            startActivity(intent)
+        }
+
+        // 5. CREATE: Tombol + Tambah Lini
         binding.btnAddLine.setOnClickListener {
             showAddLineDialog()
         }
@@ -113,15 +120,19 @@ class MonitoringFragment : BaseFragment<FragmentMonitoringBinding>(FragmentMonit
             .show()
     }
 
-    // Dialog Pilihan Action (Update / Delete)
+    // Dialog Pilihan Action (Detail Kamera / Update / Delete)
     private fun showLineOptionsDialog(line: ProductionLine) {
-        val options = arrayOf("Edit Lini Produksi", "Hapus Lini Produksi")
+        val options = arrayOf("📷 Lihat Detail & Foto Inspeksi QC (Kamera)", "Edit Lini Produksi", "Hapus Lini Produksi")
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Opsi: ${line.lineName}")
             .setItems(options) { _, which ->
                 when (which) {
-                    0 -> showEditLineDialog(line)
-                    1 -> confirmDeleteLine(line)
+                    0 -> {
+                        val intent = Intent(requireContext(), DetailDataActivity::class.java)
+                        startActivity(intent)
+                    }
+                    1 -> showEditLineDialog(line)
+                    2 -> confirmDeleteLine(line)
                 }
             }
             .show()

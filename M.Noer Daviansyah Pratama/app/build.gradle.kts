@@ -4,14 +4,12 @@ plugins {
 
 android {
     namespace = "com.example.RengginangSabit_DPI"
-    compileSdk {
-        version = release(37)
-    }
+    compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.uranus_dapi"
+        applicationId = "com.example.dpi_indomie"
         minSdk = 27
-        targetSdk = 37
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 

@@ -26,7 +26,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Subtitle & Button Add Line -->
+            <!-- Subtitle & Action Buttons -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -42,6 +42,19 @@
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
+                <!-- Tombol Akses Kamera QC -->
+                <Button
+                    android:id="@+id/btnQuickCamera"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="6dp"
+                    android:text="📷 Kamera QC"
+                    android:textColor="@color/primary_orange"
+                    android:textSize="11sp"
+                    android:paddingHorizontal="8dp" />
+
+                <!-- Tombol Tambah Lini -->
                 <Button
                     android:id="@+id/btnAddLine"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"

@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.Uranus_Dapi" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.DPI_Indomie" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary_orange</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="android:colorBackground">@color/background_page</item>
@@ -10,5 +10,5 @@
         <item name="android:textColorSecondary">@color/text_secondary</item>
     </style>
 
-    <style name="Theme.Uranus_Dapi" parent="Base.Theme.Uranus_Dapi" />
+    <style name="Theme.DPI_Indomie" parent="Base.Theme.DPI_Indomie" />
 </resources>

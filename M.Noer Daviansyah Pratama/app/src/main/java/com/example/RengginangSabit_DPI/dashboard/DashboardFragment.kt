@@ -13,6 +13,9 @@ import com.example.RengginangSabit_DPI.auth.LoginActivity
 import com.example.RengginangSabit_DPI.core.BaseFragment
 import com.example.RengginangSabit_DPI.core.ThemeManager
 import com.example.RengginangSabit_DPI.databinding.FragmentDashboardBinding
+import com.example.RengginangSabit_DPI.notification.NotificationActivity
+import com.example.RengginangSabit_DPI.qc.QualityControlActivity
+import com.example.RengginangSabit_DPI.stock.StockActivity
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.data.BarData
 import com.github.mikephil.charting.data.BarDataSet
@@ -25,6 +28,11 @@ class DashboardFragment : BaseFragment<FragmentDashboardBinding>(FragmentDashboa
         // 1. Profile Button Click -> Navigasi ke Tab Profile pada MainActivity
         binding.btnProfile.setOnClickListener {
             (activity as? MainActivity)?.selectBottomNavItem(R.id.nav_profile)
+        }
+
+        // 1b. Tombol Notifikasi -> NotificationActivity
+        binding.btnNotification.setOnClickListener {
+            startActivity(Intent(requireContext(), NotificationActivity::class.java))
         }
 
         // 2. Setup Listener Tombol Logout (Toolbar & Tombol Bawah)
@@ -56,8 +64,8 @@ class DashboardFragment : BaseFragment<FragmentDashboardBinding>(FragmentDashboa
             when (menuItem.id) {
                 1 -> (activity as? MainActivity)?.selectBottomNavItem(R.id.nav_monitoring)
                 2 -> (activity as? MainActivity)?.selectBottomNavItem(R.id.nav_orders)
-                3 -> (activity as? MainActivity)?.selectBottomNavItem(R.id.nav_reports)
-                4 -> Toast.makeText(requireContext(), "Menu ${menuItem.title} Dipilih", Toast.LENGTH_SHORT).show()
+                3 -> startActivity(Intent(requireContext(), StockActivity::class.java))
+                4 -> startActivity(Intent(requireContext(), QualityControlActivity::class.java))
             }
         }
 
